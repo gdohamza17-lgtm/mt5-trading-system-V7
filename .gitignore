@@ -1,0 +1,57 @@
+# Gradle
+.gradle/
+build/
+**/build/
+*.class
+
+# Android local configuration
+local.properties
+*.iml
+.idea/
+.kotlin/
+.cxx/
+
+# Android generated outputs
+*.apk
+*.aab
+*.apks
+
+# Local secrets / credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Runtime logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# MT5 generated/runtime files
+*.ex5
+*.ex4
+terminal.ini
+MQL5/Logs/
+MQL5/Files/

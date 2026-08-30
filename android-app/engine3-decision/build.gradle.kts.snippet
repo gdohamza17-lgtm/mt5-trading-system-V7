@@ -1,0 +1,14 @@
+// Add to your module's build.gradle.kts.
+// P0-5 audit note: this module had NO build.gradle.kts.snippet at all
+// before this pass, despite already containing multiple src/test/kotlin
+// files (RiskBudgetTest.kt, ExitIntelligenceTest.kt, EntryIntelligenceTest.kt)
+// -- meaning none of them were ever actually runnable even with a working
+// Gradle/Kotlin toolchain.
+
+dependencies {
+    implementation(project(":account-state-layer"))
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+
+    testImplementation("org.jetbrains.kotlin:kotlin-test:1.9.24")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+}

@@ -1,0 +1,19 @@
+# P0-5: EXTERNAL BUILD CONFIGURATION REQUIRED.
+#
+# compileSdk/minSdk have no source anywhere in this repo (grep-confirmed
+# twice, across two audit rounds: zero hits for compileSdk/minSdk/targetSdk/
+# applicationId/namespace in any file, no AndroidManifest.xml, no
+# gradle.properties). These are NOT strategy values and NOT derivable from
+# source -- they are a real external decision (target device/OS baseline)
+# that has to be supplied by whoever actually builds this project.
+#
+# Copy this file to gradle.properties (NOT committed -- add it to
+# .gitignore if it isn't already) and fill in real values before running
+# a build. The four Android-library modules
+# (engine1-receiving, engine2-analysis, engine4-execution, composition-root)
+# read these via Gradle's providers API and will fail at configuration
+# time, with a clear message pointing back to this file, if they are
+# missing -- they do NOT silently fall back to a guessed number.
+
+mt5.compileSdk=
+mt5.minSdk=

@@ -1,0 +1,34 @@
+// Add these to your module's build.gradle.kts (app or a dedicated :engine1 module).
+// org.json is already bundled on Android — no extra dependency needed for that import.
+
+android {
+    sourceSets {
+        getByName("main") {
+            // Real generated protobuf classes live here (per your protoc run):
+            //   generated/com/xtrader/protocol/proto/commons/...
+            //   generated/com/xtrader/protocol/proto/commons/model/...
+            //   generated/com/xtrader/protocol/openapi/v2/...
+            //   generated/com/xtrader/protocol/openapi/v2/model/...
+            java.srcDir("generated")
+        }
+    }
+}
+
+dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
+    // SecureTokenStore — encrypted refresh-token persistence
+    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+
+    // REQUIRED now that ProtoMessageCodec is wired to real generated classes —
+    // protobuf-javalite is the correct runtime for `--java_out=lite:` output.
+    implementation("com.google.protobuf:protobuf-javalite:3.25.3")
+
+    // Test deps (P0-5 audit note: no module's snippet previously declared
+    // these at all, even though src/test/kotlin files already existed
+    // elsewhere in the repo using kotlin.test.* — this was never actually
+    // runnable). Required by EventBusIntegrationTest.kt (P0-1 regression).
+    testImplementation("org.jetbrains.kotlin:kotlin-test:1.9.24")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.8.1")
+}

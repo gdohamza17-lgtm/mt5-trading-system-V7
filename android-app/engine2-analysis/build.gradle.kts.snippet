@@ -1,0 +1,24 @@
+// Add to your module's build.gradle.kts.
+// REQUIRED now that QuoteNormalizer imports the real generated protobuf
+// classes (ProtoOASpotEvent, ProtoOADepthEvent) directly.
+
+android {
+    sourceSets {
+        getByName("main") {
+            // Same generated source dir as engine1-receiving — if engine2 is
+            // a separate Gradle module, either point this at the same path
+            // or add a module dependency on engine1-receiving instead of
+            // duplicating the generated/ directory.
+            java.srcDir("../engine1-receiving/generated")
+        }
+    }
+}
+
+dependencies {
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1")
+    implementation("com.google.protobuf:protobuf-javalite:3.25.3")
+
+    // If engine1-receiving is a proper Gradle module (recommended over the
+    // sourceSets path hack above):
+    // implementation(project(":engine1-receiving"))
+}

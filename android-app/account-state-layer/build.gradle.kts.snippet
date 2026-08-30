@@ -1,0 +1,8 @@
+// Add to your module's build.gradle.kts.
+// P0-5 audit note: this module had NO build.gradle.kts.snippet at all
+// before this pass, despite containing AccountStateStoreTest.kt (added
+// during the P0-7 fix) -- meaning it was never actually runnable.
+
+dependencies {
+    testImplementation("org.jetbrains.kotlin:kotlin-test:1.9.24")
+}
